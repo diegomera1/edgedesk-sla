@@ -1,0 +1,47 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.600 line:6% align:center
+El ticket urgente se abre el viernes en Nueva
+York y consume 15 minutos antes del cierre.
+
+2
+00:00:04.600 --> 00:00:10.180 line:6% align:center
+Los otros 15 minutos comienzan el lunes, tras
+el cambio de hora. Una nota privada no cuenta
+como respuesta.
+
+3
+00:00:10.180 --> 00:00:15.160 line:6% align:center
+Al avanzar 15 minutos, la respuesta del primer
+ticket ya está fuera de plazo.
+
+4
+00:00:15.160 --> 00:00:20.240 line:6% align:center
+Cuenta la primera respuesta pública del equipo,
+incluso si los mensajes llegan desordenados.
+
+5
+00:00:20.240 --> 00:00:24.620 line:6% align:center
+Una respuesta tardía mantiene esa clasificación
+cuando se cierra el ticket.
+
+6
+00:00:24.620 --> 00:00:29.200 line:6% align:center
+Un caso resuelto sin respuesta pública requiere
+revisión manual.
+
+7
+00:00:29.200 --> 00:00:34.580 line:6% align:center
+Madrid también tiene un ticket 1048. Su
+calendario excluye el cierre del lunes.
+
+8
+00:00:34.580 --> 00:00:40.240 line:6% align:center
+Una respuesta justo en el límite cuenta como
+puntual. Ambas horas están visibles.
+
+9
+00:00:40.240 --> 00:00:44.640 line:6% align:center
+El informe JSON usa el mismo cálculo. No se
+envían notificaciones ni se cambian tickets.

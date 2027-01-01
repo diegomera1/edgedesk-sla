@@ -1,8 +1,10 @@
 # EdgeDesk SLA
 
-**In development · Private local lab extension · Java 25 / Spring Boot 4.2.1**
+**In development · Local integration lab · Java 25 / Spring Boot 4.2.1**
 
 [Español](README.es.md) · [Recorded demo](docs/demo.mp4) · [Reproduced results](docs/evidence.md) · [Study guide](docs/study.md) · [API](contract/openapi.json)
+
+[English captions](docs/demo.en.vtt) · [Subtítulos en español](docs/demo.es.vtt) · [EdgeDesk · Compatible source](https://github.com/diegomera1/edgedesk/tree/85a0251b1b4b5fb8899d421b0834c80ab3eccc90)
 
 An urgent ticket arrives at 16:45 in New York on a Friday. The desk closes at 17:00 and the clocks move forward on Sunday. What time is a first public answer due for a 30-minute commitment? The dashboard shows the two service windows, the skipped dates and the deadline in New York and Quito. An internal note does not count as a public response.
 
@@ -23,6 +25,14 @@ Open [the queue](http://127.0.0.1:6219/). The first build runs the Java tests an
 3. Switch to Tide Works. A different ticket with the same number crosses a short Friday, a time change and a Monday closure. Download its complete synthetic report.
 
 [Team closure](docs/images/madrid.png) · [Manual review](docs/images/review.png) · [Narrow layout](docs/images/mobile.png)
+
+## Engineering walkthrough
+
+![How long is a service minute?](docs/decision.en.svg)
+
+The example starts at 16:45 on Friday in New York. Follow each working interval in its own local time zone. The service compares the projected deadline against an independent minute-by-minute calculation.
+
+[Reproduce the checks](docs/evidence.md) · [Study guide](docs/study.md) · [AI assistance](docs/AI-ASSISTANCE.md)
 
 ## Architecture
 
@@ -47,7 +57,7 @@ The two inputs share the same calculation. Posted data is never saved, returned 
 
 ## Optional integration with EdgeDesk
 
-Use the separate **EdgeDesk** source archive, revision `eedfa6a`. Start its test Worker in that project, with a clean ephemeral D1 database. Keep the SLA demo running in another terminal.
+Use the linked EdgeDesk revision. The original integration at `eedfa6a` uses the same program files. Start its test Worker in that project, with a clean ephemeral D1 database. Keep the SLA demo running in another terminal.
 
 ```sh
 npm ci --ignore-scripts

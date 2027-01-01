@@ -1,12 +1,22 @@
 # EdgeDesk SLA
 
-**En desarrollo · Extensión privada de laboratorio · Java 25 y Spring Boot**
+**En desarrollo · Laboratorio de integración local · Java 25 y Spring Boot**
 
 [English](README.md) · [Vídeo](docs/demo.mp4) · [Pruebas](docs/evidence.md) · [Guía de estudio](docs/study.md) · [OpenAPI](contract/openapi.json)
+
+[English captions](docs/demo.en.vtt) · [Subtítulos en español](docs/demo.es.vtt) · [EdgeDesk · Fuente compatible](https://github.com/diegomera1/edgedesk/tree/85a0251b1b4b5fb8899d421b0834c80ab3eccc90)
 
 Una nota interna no equivale a responder al cliente. El servicio calcula cuándo vence la primera respuesta pública y enseña cómo se reparten los minutos entre turnos. Un caso resuelto sin historial de respuesta queda pendiente de revisión.
 
 ![Vista de la cola de Madrid](docs/images/madrid.png)
+
+## Recorrido técnico
+
+![¿Cuándo vence el plazo de atención?](docs/decision.es.svg)
+
+El ejemplo comienza el viernes a las 16:45 en Nueva York. Recorre cada turno según su zona horaria. El servicio contrasta el vencimiento proyectado con un cálculo independiente minuto a minuto.
+
+[Pruebas y resultados](docs/evidence.md) · [Guía de estudio](docs/study.md) · [Asistencia de IA](docs/AI-ASSISTANCE.md)
 
 ## Ejecutar
 

@@ -1,0 +1,47 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.600 line:6% align:center
+Open Friday in New York. The urgent ticket gets
+15 service minutes before closing.
+
+2
+00:00:04.600 --> 00:00:10.180 line:6% align:center
+The other 15 minutes start on Monday, after a
+clock change. A private note does not count.
+
+3
+00:00:10.180 --> 00:00:15.160 line:6% align:center
+Move the clock 15 minutes forward. The first
+ticket just missed its deadline.
+
+4
+00:00:15.160 --> 00:00:20.240 line:6% align:center
+A public reply stops the clock. The earliest
+reply wins even if the events arrive out of
+order.
+
+5
+00:00:20.240 --> 00:00:24.620 line:6% align:center
+A late response remains late when the support
+ticket is closed.
+
+6
+00:00:24.620 --> 00:00:29.200 line:6% align:center
+A resolved ticket with no public reply needs a
+manual check.
+
+7
+00:00:29.200 --> 00:00:34.580 line:6% align:center
+Madrid also has ticket 1048. A separate
+calendar excludes a team closure on Monday.
+
+8
+00:00:34.580 --> 00:00:40.240 line:6% align:center
+A reply at the exact deadline counts as on
+time. Both timestamps are visible.
+
+9
+00:00:40.240 --> 00:00:44.640 line:6% align:center
+The same calculation powers the JSON report. No
+notifications or ticket changes occur.

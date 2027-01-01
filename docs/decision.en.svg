@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 494" width="1120" height="494" role="img" aria-labelledby="caption detail" xml:lang="en">
+<title id="caption">EdgeDesk SLA · How long is a service minute?</title>
+<desc id="detail">The example starts at 16:45 on Friday in New York. Follow each working interval in its own local time zone. The service compares the projected deadline against an independent minute-by-minute calculation.</desc>
+<rect width="1120" height="494" rx="24" fill="#faf9f4"/>
+<circle cx="49" cy="45" r="5.5" fill="#db5829"/>
+<text x="66" y="51" fill="#133d34" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="16" text-anchor="start" letter-spacing="1.4" data-limit="390">EDGEDESK SLA</text>
+<text x="1080" y="51" fill="#3e6056" font-family="Arial,Helvetica,sans-serif" font-weight="600" font-size="15" text-anchor="end" letter-spacing="1.4" data-limit="350">ARCHITECTURE    /    09</text>
+<path d="M40 75H1080" stroke="#C6D7CF" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="132" fill="#133d34" font-family="Georgia,serif" font-weight="500" font-size="42" text-anchor="start" letter-spacing="-0.9" data-limit="875">How long is a service minute?</text>
+<path d="M922 129h152" stroke="#3e6056" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="924" y="102" width="45" height="16" rx="3" fill="#4C538D"/>
+<rect x="1020" y="102" width="45" height="16" rx="3" fill="#4C538D"/>
+<path d="M990 96l-7 28M1001 96l-7 28" stroke="#bf6033" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="174" width="227" height="128" rx="14" fill="#133d34"/>
+<text x="57" y="203" fill="#eac392" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" text-anchor="start" letter-spacing="1" data-limit="60">01</text>
+<text x="57" y="243" fill="#ffffff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="21" text-anchor="start" letter-spacing="-0.28" data-limit="195">EdgeDesk</text>
+<text x="57" y="274" fill="#e3efe5" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="17.7" text-anchor="start" letter-spacing="0" data-limit="195">Read ticket data</text>
+<path d="M277 238h23m-8-8 8 8-8 8" stroke="#4C538D" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="311" y="174" width="227" height="128" rx="14" fill="#e6eee8"/>
+<text x="328" y="203" fill="#4C538D" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" text-anchor="start" letter-spacing="1" data-limit="60">02</text>
+<text x="328" y="243" fill="#133d34" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="21" text-anchor="start" letter-spacing="-0.28" data-limit="195">Python</text>
+<text x="328" y="274" fill="#3e6056" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="17.7" text-anchor="start" letter-spacing="0" data-limit="195">Send metadata</text>
+<path d="M548 238h23m-8-8 8 8-8 8" stroke="#4C538D" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="582" y="174" width="227" height="128" rx="14" fill="#e6eee8"/>
+<text x="599" y="203" fill="#4C538D" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" text-anchor="start" letter-spacing="1" data-limit="60">03</text>
+<text x="599" y="243" fill="#133d34" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="21" text-anchor="start" letter-spacing="-0.28" data-limit="195">Spring Boot</text>
+<text x="599" y="274" fill="#3e6056" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="17.7" text-anchor="start" letter-spacing="0" data-limit="195">Apply the calendar</text>
+<path d="M819 238h23m-8-8 8 8-8 8" stroke="#4C538D" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="853" y="174" width="227" height="128" rx="14" fill="#e6eee8"/>
+<text x="870" y="203" fill="#4C538D" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" text-anchor="start" letter-spacing="1" data-limit="60">04</text>
+<text x="870" y="243" fill="#133d34" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="21" text-anchor="start" letter-spacing="-0.28" data-limit="195">Projection</text>
+<text x="870" y="274" fill="#3e6056" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="17.7" text-anchor="start" letter-spacing="0" data-limit="195">Return a deadline</text>
+<path d="M40 337H1080" stroke="#c4d4ca" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="377" fill="#3e6056" font-family="Arial,Helvetica,sans-serif" font-weight="600" font-size="15" text-anchor="start" letter-spacing="1" data-limit="201">LOCAL CHECK</text>
+<text x="40" y="413" fill="#4C538D" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="25" text-anchor="start" letter-spacing="0" data-limit="234">15 min Friday</text>
+<text x="287" y="413" fill="#4C538D" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="25" text-anchor="start" letter-spacing="0" data-limit="249">15 min Monday</text>
+<text x="1080" y="410" fill="#3e6056" font-family="Arial,Helvetica,sans-serif" font-weight="500" font-size="14.8" text-anchor="end" letter-spacing="1.4" data-limit="380">SYNTHETIC DATA</text>
+<text x="40" y="458" fill="#133d34" font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="19.5" text-anchor="start" letter-spacing="0" data-limit="1037">A 30-minute deadline crosses the weekend under the New York calendar.</text>
+</svg>
