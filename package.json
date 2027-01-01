@@ -7,7 +7,7 @@
     "node": ">=24.15 <25"
   },
   "scripts": {
-    "lint": "prettier --check e2e playwright.config.mjs",
+    "lint": "prettier --check e2e playwright.config.mjs src/main/resources/static/queue.css src/main/resources/templates",
     "e2e": "playwright test"
   },
   "devDependencies": {

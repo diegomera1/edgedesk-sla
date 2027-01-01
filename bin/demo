@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+python3 scripts/keys.py
+echo 'Open http://127.0.0.1:6219 after startup unless you chose a different SLA_PORT. Use Control+C to stop.'
+docker compose up --build
