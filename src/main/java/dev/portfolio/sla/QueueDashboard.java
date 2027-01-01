@@ -275,6 +275,7 @@ public final class QueueDashboard {
             : "Mon–Thu · 08:30–14:00 and 15:30–18:00. Fri · 08:30–14:00");
     model.addAttribute("download", "/api/v1/examples/" + team + "?minutes=" + minutes);
     model.addAttribute("totals", totals);
+    model.addAttribute("view", view);
     model.addAttribute("shifts", shifts);
     model.addAttribute("filters", filters);
     model.addAttribute("rows", rows);

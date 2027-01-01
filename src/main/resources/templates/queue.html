@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title
+      th:text="|#${focus.number} · ${location} · First response · EdgeDesk|"
+    >
+      First response · EdgeDesk
+    </title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/queue.css" />
+  </head>
+  <body>
+    <a href="#queue" class="skip">Skip to tickets</a>
+    <header>
+      <div class="bar wrap">
+        <div class="brand">
+          <img src="/mark.svg" alt="" width="32" height="32" />EdgeDesk
+          <span>Service levels</span>
+        </div>
+        <nav aria-label="Teams" class="teams">
+          <a
+            th:each="item : ${queues}"
+            th:href="${item.href}"
+            th:text="${item.text}"
+            th:attr="aria-current=${item.active ? 'page' : null}"
+            >Team</a
+          >
+        </nav>
+        <a class="export" th:href="${download}" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          Full report
+        </a>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <div class="eyebrow"><i></i> Simulated queue</div>
+          <h1>First response</h1>
+          <p class="intro-text">Which customers still need a public reply?</p>
+        </div>
+        <div class="clock">
+          <div class="today">
+            <div>
+              <strong th:text="${time}">09:05</strong
+              ><b th:text="${location}">New York</b>
+            </div>
+            <span th:text="${date}">Mon 9 Mar 2026</span>
+          </div>
+          <nav aria-label="Simulation clock" class="switch">
+            <a
+              th:each="item : ${shifts}"
+              th:href="${item.href}"
+              th:text="${item.text}"
+              th:attr="aria-current=${item.active ? 'true' : null}"
+              >Time</a
+            >
+          </nav>
+        </div>
+      </div>
+      <div class="workspace">
+        <section id="queue" aria-label="Ticket queue" tabindex="-1">
+          <nav class="views" aria-label="Ticket filters">
+            <a
+              th:each="tab : ${filters}"
+              th:href="${tab.href}"
+              th:attr="aria-current=${tab.active ? 'true' : null}"
+            >
+              <span th:text="${tab.text}">All tickets</span>
+              <b th:text="${tab.value}">0</b>
+            </a>
+          </nav>
+          <div class="overview" th:if="${view == 'all' or view == 'pending'}">
+            <span
+              ><i class="dot overdue"></i
+              ><b th:text="${totals.overdue}">1</b> overdue</span
+            >
+            <span
+              ><i class="dot due_soon"></i
+              ><b th:text="${totals.dueSoon}">1</b> due within 15 service
+              minutes</span
+            >
+          </div>
+          <div class="overview" th:if="${view == 'replied'}">
+            <span><b th:text="${totals.met}"></b> on time</span>
+            <span><b th:text="${totals.late}"></b> replied late</span>
+          </div>
+          <div class="overview" th:if="${view == 'review'}">
+            Check for missing reply history before scoring these tickets.
+          </div>
+          <ul class="rows">
+            <li th:each="row : ${rows}">
+              <a
+                th:href="${row.href}"
+                th:attr="aria-current=${row.active ? 'true' : null}"
+              >
+                <span class="ticket"
+                  ><strong th:text="${row.subject}">Ticket</strong>
+                  <small
+                    ><span th:text="|#${row.number}|">#1048</span>
+                    <span class="priority" th:text="${row.priority}"
+                      >Urgent</span
+                    ></small
+                  >
+                </span>
+                <span class="due"
+                  ><span class="sr">Due </span><b th:text="${row.time}">09:15</b
+                  ><small th:text="${row.day}">Date</small></span
+                >
+                <span
+                  class="badge"
+                  th:classappend="${row.style}"
+                  th:text="${row.status}"
+                  >Due soon</span
+                >
+                <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="m8 5 5 5-5 5" />
+                </svg>
+              </a>
+            </li>
+          </ul>
+          <details>
+            <summary>How the clock works</summary>
+            <p th:text="${hours}"></p>
+            <p>
+              Weekends and team closures pause the clock. Only a public reply
+              from an agent or administrator stops it. Replies at the exact
+              deadline count as on time.
+            </p>
+            <p>
+              Urgent · 30 min &nbsp; High · 2 hrs &nbsp; Normal · 4 hrs &nbsp;
+              Low · 8 hrs
+            </p>
+            <p>
+              These examples use fixed training dates. The full report contains
+              every ticket for the selected team at the selected time.
+            </p>
+          </details>
+        </section>
+        <aside id="decision" tabindex="-1" aria-labelledby="decision-heading">
+          <div class="ref">
+            <small th:text="|Ticket #${focus.number}|">Ticket</small
+            ><span
+              class="badge"
+              th:classappend="${focus.style}"
+              th:text="${focus.outcome}"
+            ></span>
+          </div>
+          <h2 id="decision-heading" th:text="${focus.title}"></h2>
+          <div class="target">
+            <div>
+              <p>Reply deadline</p>
+              <div class="deadline">
+                <b th:text="${focus.due}">09:15</b>
+                <span th:text="${focus.site}">EDT</span>
+              </div>
+              <span th:text="${focus.day}">Monday</span>
+            </div>
+            <div class="gauge">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="45"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-opacity=".22"
+                  stroke-width="7"
+                />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="45"
+                  fill="none"
+                  stroke="#deff76"
+                  stroke-width="7"
+                  pathLength="100"
+                  th:attr="stroke-dasharray=|${focus.percent} 100|"
+                  transform="rotate(-90 50 50)"
+                />
+              </svg>
+              <span
+                ><b th:text="${focus.used}">20m</b
+                ><small th:text="|of ${focus.allowance}|">of 30m</small></span
+              >
+            </div>
+          </div>
+          <dl>
+            <div>
+              <dt>Quito deadline</dt>
+              <dd th:text="${focus.quito}">Time in Ecuador</dd>
+            </div>
+            <div>
+              <dt>Opened</dt>
+              <dd th:text="${focus.opened}"></dd>
+            </div>
+            <div>
+              <dt>First reply</dt>
+              <dd th:text="${focus.reply}"></dd>
+            </div>
+          </dl>
+          <div class="rule">
+            <h3>Deadline calculation</h3>
+            <ol>
+              <li
+                th:each="line : ${focus.lines}"
+                th:classappend="${line.paused ? 'off' : ''}"
+              >
+                <b th:text="${line.day}"></b
+                ><span th:text="${line.range}"></span
+                ><small th:text="${line.duration}"></small>
+              </li>
+            </ol>
+            <p th:text="${focus.notes}"></p>
+          </div>
+          <a href="#queue" class="back">Back to the queue ↑</a>
+        </aside>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>EdgeDesk SLA &nbsp; / &nbsp; Local simulation</span>
+      <span>Synthetic data · No notifications sent</span>
+    </footer>
+  </body>
+</html>
