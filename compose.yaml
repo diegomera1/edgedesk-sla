@@ -1,0 +1,15 @@
+name: edgedesk-sla-local
+services:
+  sla:
+    build: .
+    env_file: .local/service.env
+    ports:
+      - "127.0.0.1:${SLA_PORT:-6219}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=48m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 150
+    mem_limit: 512m
+    stop_grace_period: 10s

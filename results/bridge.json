@@ -1,0 +1,81 @@
+[
+  {
+    "organization": "kite",
+    "asOf": "2027-01-01T04:58:00Z",
+    "summary": {
+      "total": 8,
+      "overdue": 0,
+      "dueSoon": 0,
+      "waiting": 5,
+      "late": 0,
+      "met": 1,
+      "review": 2
+    },
+    "ticket1048": {
+      "reference": "kite:1048",
+      "priority": "high",
+      "state": "working",
+      "openedAt": "2027-01-01T03:04:22Z",
+      "firstReplyAt": "2027-01-01T03:49:12Z",
+      "dueAt": "2027-01-01T16:00:00Z",
+      "targetSeconds": 7200,
+      "usedSeconds": 0,
+      "remainingSeconds": 7200,
+      "outcome": "MET",
+      "allocation": [
+        {
+          "start": "2027-01-01T14:00:00Z",
+          "end": "2027-01-01T16:00:00Z",
+          "seconds": 7200
+        }
+      ],
+      "excluded": [
+        {
+          "day": "2026-12-31",
+          "reason": "after_hours"
+        }
+      ]
+    },
+    "replayMatched": true,
+    "wrongIdentity": 401,
+    "foreignReferences": 422,
+    "publicRepliesChecked": 8
+  },
+  {
+    "organization": "tide",
+    "asOf": "2027-01-01T04:58:00Z",
+    "summary": {
+      "total": 2,
+      "overdue": 0,
+      "dueSoon": 0,
+      "waiting": 2,
+      "late": 0,
+      "met": 0,
+      "review": 0
+    },
+    "ticket1048": {
+      "reference": "tide:1048",
+      "priority": "high",
+      "state": "open",
+      "openedAt": "2027-01-01T03:27:42Z",
+      "firstReplyAt": null,
+      "dueAt": "2027-01-01T09:30:00Z",
+      "targetSeconds": 7200,
+      "usedSeconds": 0,
+      "remainingSeconds": 7200,
+      "outcome": "WAITING",
+      "allocation": [
+        {
+          "start": "2027-01-01T07:30:00Z",
+          "end": "2027-01-01T09:30:00Z",
+          "seconds": 7200
+        }
+      ],
+      "excluded": []
+    },
+    "replayMatched": true,
+    "wrongIdentity": 401,
+    "foreignReferences": 422,
+    "publicRepliesChecked": 2
+  }
+]
