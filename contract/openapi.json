@@ -1,0 +1,552 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "EdgeDesk SLA",
+    "version": "0.1.0",
+    "description": "Evaluate the first public reply in local synthetic team data. Keep request bodies below 256 KiB. No ticket edits or message delivery."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:6219/api"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "Service": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Team-specific 32-byte hex secret"
+      }
+    },
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "Activity": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "role",
+          "internal"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^20[23][0-9]-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-5][0-9]Z$"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "admin",
+              "customer"
+            ]
+          },
+          "internal": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Ticket": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reference",
+          "priority",
+          "state",
+          "openedAt",
+          "activities"
+        ],
+        "properties": {
+          "reference": {
+            "type": "string",
+            "pattern": "^(kite|tide):[1-9][0-9]{0,8}$"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "urgent",
+              "high",
+              "normal",
+              "low"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "working",
+              "resolved",
+              "closed"
+            ]
+          },
+          "openedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^20[23][0-9]-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-5][0-9]Z$"
+          },
+          "activities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Activity"
+            },
+            "maxItems": 100
+          }
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asOf",
+          "tickets"
+        ],
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^20[23][0-9]-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-5][0-9]Z$"
+          },
+          "tickets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Ticket"
+            },
+            "maxItems": 200
+          }
+        }
+      },
+      "Segment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start",
+          "end",
+          "seconds"
+        ],
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "Skip": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "day",
+          "reason"
+        ],
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "weekend",
+              "team_closure",
+              "after_hours"
+            ]
+          }
+        }
+      },
+      "Decision": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reference",
+          "priority",
+          "state",
+          "openedAt",
+          "firstReplyAt",
+          "dueAt",
+          "targetSeconds",
+          "usedSeconds",
+          "remainingSeconds",
+          "outcome",
+          "allocation",
+          "excluded"
+        ],
+        "properties": {
+          "reference": {
+            "type": "string",
+            "pattern": "^(kite|tide):[1-9][0-9]{0,8}$"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "urgent",
+              "high",
+              "normal",
+              "low"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "working",
+              "resolved",
+              "closed"
+            ]
+          },
+          "openedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "firstReplyAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "dueAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "targetSeconds": {
+            "type": "integer",
+            "enum": [
+              1800,
+              7200,
+              14400,
+              28800
+            ]
+          },
+          "usedSeconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "remainingSeconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "DUE_SOON",
+              "OVERDUE",
+              "WAITING",
+              "LATE",
+              "MET",
+              "REVIEW"
+            ]
+          },
+          "allocation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            }
+          },
+          "excluded": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Skip"
+            }
+          }
+        }
+      },
+      "Summary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "total",
+          "overdue",
+          "dueSoon",
+          "waiting",
+          "late",
+          "met",
+          "review"
+        ],
+        "properties": {
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "overdue": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "dueSoon": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "waiting": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "late": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "met": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "review": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "Report": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "organization",
+          "zone",
+          "policy",
+          "asOf",
+          "summary",
+          "decisions"
+        ],
+        "properties": {
+          "organization": {
+            "type": "string",
+            "enum": [
+              "kite",
+              "tide"
+            ]
+          },
+          "zone": {
+            "type": "string",
+            "enum": [
+              "America/New_York",
+              "Europe/Madrid"
+            ]
+          },
+          "policy": {
+            "type": "string",
+            "enum": [
+              "first-reply.v1"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/Summary"
+          },
+          "decisions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Decision"
+            }
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "service",
+          "status"
+        ],
+        "properties": {
+          "service": {
+            "type": "string",
+            "enum": [
+              "edgedesk-sla"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Confirm local service identity",
+        "operationId": "get_health",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/examples/{team}": {
+      "get": {
+        "summary": "Download a fixed training report, separate from service requests",
+        "operationId": "get_v1_examples_team",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unsupported training team or clock"
+          }
+        },
+        "parameters": [
+          {
+            "name": "team",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "kite",
+                "tide"
+              ]
+            }
+          },
+          {
+            "name": "minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                0,
+                15,
+                120
+              ],
+              "default": 0
+            }
+          }
+        ]
+      }
+    },
+    "/v1/queues/{tenant}/first-response": {
+      "post": {
+        "summary": "Validate and evaluate a full local snapshot",
+        "operationId": "post_v1_queues_tenant_first_response",
+        "security": [
+          {
+            "Service": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid authentication",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload too large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Wrong media type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "tenant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "kite",
+                "tide"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Snapshot"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
